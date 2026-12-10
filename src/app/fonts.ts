@@ -1,0 +1,98 @@
+import {
+  DM_Mono,
+  Hanken_Grotesk,
+  IBM_Plex_Mono,
+  IBM_Plex_Sans,
+  JetBrains_Mono,
+  Karla,
+  Newsreader,
+  Shantell_Sans,
+  Shippori_Mincho,
+  Tektur,
+} from "next/font/google";
+
+/* Self-hosted via next/font (no runtime font requests). Variables are
+   consumed by the per-theme --font-* tokens in src/styles/themes/*.css. */
+
+export const tektur = Tektur({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-tektur",
+  display: "swap",
+});
+
+export const hankenGrotesk = Hanken_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-hanken",
+  display: "swap",
+});
+
+export const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
+
+export const shantellSans = Shantell_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-shantell",
+  display: "swap",
+});
+
+export const karla = Karla({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-karla",
+  display: "swap",
+});
+
+export const dmMono = DM_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-dm-mono",
+  display: "swap",
+});
+
+export const newsreader = Newsreader({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-newsreader",
+  display: "swap",
+});
+
+export const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-ibm-plex-mono",
+  display: "swap",
+});
+
+export const ibmPlexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-ibm-plex-sans",
+  display: "swap",
+});
+
+export const shipporiMincho = Shippori_Mincho({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-shippori",
+  display: "swap",
+});
+
+export const fontVariables = [
+  tektur.variable,
+  hankenGrotesk.variable,
+  jetbrainsMono.variable,
+  shantellSans.variable,
+  karla.variable,
+  dmMono.variable,
+  newsreader.variable,
+  ibmPlexMono.variable,
+  ibmPlexSans.variable,
+  shipporiMincho.variable,
+].join(" ");

@@ -1,0 +1,140 @@
+/* Shared contract (DESIGN §3). :root carries the MINIMAL fallback so the
+   pre-paint state is correct before any [data-theme] block applies. */
+:root {
+  color-scheme: light;
+
+  /* Colour fallback = MINIMAL (full block in themes/minimal.css). */
+  --color-canvas: #fafaf8;
+  --color-surface: #ffffff;
+  --color-surface-2: #f4f3ef;
+  --color-surface-3: #ecebe6;
+  --color-ink: #17181a;
+  --color-ink-2: #3f4147;
+  --color-muted: #5f6168;
+  --color-rule: #d9d7d0;
+  --color-rule-strong: #a9a69d;
+  --color-accent: #b23a2a;
+  --color-accent-hover: #922a1e;
+  --color-accent-ink: #ffffff;
+  --color-accent-text: #9a2f22;
+  --color-focus: #1f4fd8;
+  --color-selection: #c9d9ff;
+  --color-success: #2f6b4f;
+  --color-success-surface: #e4f0e9;
+  --color-warning: #8a5a00;
+  --color-warning-surface: #f7ecd2;
+  --color-danger: #a83232;
+  --color-danger-surface: #f8e3e0;
+  --color-info: #1f4fd8;
+  --color-overlay: rgba(23, 24, 26, 0.48);
+  --color-cat-cp: #1f4fd8;
+  --color-cat-oss: #2f6b4f;
+  --color-cat-ai: #b23a2a;
+  --color-cat-speak: #8a5a00;
+  --color-cat-cp-surface: #e2eafb;
+  --color-cat-oss-surface: #e4f0e9;
+  --color-cat-ai-surface: #f8e3e0;
+  --color-cat-speak-surface: #f7ecd2;
+
+  /* Typography fallback = MINIMAL. */
+  --font-display: var(--font-newsreader), Georgia, serif;
+  --font-body: var(--font-hanken), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-accent: var(--font-display);
+  --weight-display: 550;
+  --weight-body: 400;
+  --weight-strong: 600;
+  --text-display: clamp(2.75rem, 6vw, 5.5rem);
+  --text-h1: clamp(2rem, 4vw, 3.5rem);
+  --text-h2: clamp(1.5rem, 2.5vw, 2.25rem);
+  --text-h3: 1.25rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-caption: 0.75rem;
+  --text-label: 0.8125rem;
+  --text-numeric: 1rem;
+  --leading-display: 0.98;
+  --leading-body: 1.6;
+  --tracking-display: -0.025em;
+  --measure: 70ch;
+
+  /* Spacing (DESIGN §3.3): 4-based scale. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Layout */
+  --container-max: 1200px;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --section-gap: clamp(2.5rem, 6vw, 5rem);
+  --grid-gap: 1.25rem;
+
+  /* Shape / focus defaults (themes override). */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-pill: 999px;
+  --radius-full: 9999px;
+  --border-hair: 1px;
+  --border-strong: 1px;
+  --shadow-1: none;
+  --shadow-2: none;
+  --shadow-3: none;
+  --shadow-none: none;
+  --texture-image: none;
+  --texture-opacity: 0;
+  --texture-blend: normal;
+  --texture-size: auto;
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 30;
+  --z-overlay: 50;
+  --z-modal: 60;
+  --z-toast: 70;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --focus-color: var(--color-focus);
+
+  /* Motion defaults. */
+  --dur-instant: 60ms;
+  --dur-fast: 140ms;
+  --dur-base: 180ms;
+  --dur-slow: 200ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-entrance: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-emphasis: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-character: still;
+
+  /* Component tokens resolve from semantic tokens in every theme. */
+  --button-height: 44px;
+  --button-radius: var(--radius-sm);
+  --button-padding-x: 18px;
+  --input-height: 44px;
+  --input-radius: var(--radius-sm);
+  --card-radius: var(--radius-md);
+  --card-border: var(--border-hair) solid var(--color-rule);
+  --card-shadow: var(--shadow-none);
+  --card-padding: 20px;
+  --chip-radius: var(--radius-pill);
+  --chip-height: 28px;
+  --nav-height: 64px;
+  --rail-width: 240px;
+  --timer-size: clamp(3.5rem, 12vw, 8rem);
+  --timer-weight: 550;
+  --timer-tracking: -0.02em;
+  --row-height: 52px;
+  --row-hover: var(--color-surface-2);
+  --rule-weight: var(--border-hair);
+}

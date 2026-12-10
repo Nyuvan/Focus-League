@@ -1,0 +1,70 @@
+[data-theme="ukiyo"] {
+  color-scheme: light;
+  --color-canvas: #f4ebdd;
+  --color-surface: #faf4e9;
+  --color-surface-2: #f1e6d3;
+  --color-surface-3: #eadcc6;
+  --color-ink: #1e2a2e;
+  --color-ink-2: #3f4b4a;
+  --color-muted: #5c6663;
+  --color-rule: #c9b99f;
+  --color-rule-strong: #9a876c;
+  --color-accent: #23405c;
+  --color-accent-hover: #1b3349;
+  --color-accent-ink: #f7f1e5;
+  --color-accent-text: #23405c;
+  --color-focus: #23405c;
+  --color-selection: #d5dde8;
+  --color-success: #4f6b44;
+  --color-success-surface: #e4ead9;
+  --color-warning: #805b22;
+  --color-warning-surface: #f3e8cc;
+  --color-danger: #a33a2a;
+  --color-danger-surface: #f8e2d8;
+  --color-info: #23405c;
+  --color-overlay: rgba(30, 42, 46, 0.45);
+  --color-cat-cp: #23405c;
+  --color-cat-oss: #6e7b52;
+  --color-cat-ai: #b5452f;
+  --color-cat-speak: #9a7433;
+  --color-cat-cp-surface: #dee6ee;
+  --color-cat-oss-surface: #e7ebd8;
+  --color-cat-ai-surface: #f8e2d8;
+  --color-cat-speak-surface: #f3ead2;
+
+  --font-display: var(--font-shippori), "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", Georgia, serif;
+  --font-body: var(--font-ibm-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+  --font-accent: var(--font-display);
+  --weight-display: 600;
+  --tracking-display: -0.01em;
+
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --border-hair: 1px;
+  --border-strong: 1px;
+  --shadow-1: none;
+  --shadow-2: none;
+  --shadow-3: none;
+  --texture-image: none;
+  --texture-opacity: 0;
+
+  --dur-fast: 240ms;
+  --dur-base: 300ms;
+  --dur-slow: 320ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-entrance: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-emphasis: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-character: ink;
+
+  --button-height: 46px;
+  --button-radius: var(--radius-xs);
+  --input-radius: var(--radius-xs);
+  --card-radius: var(--radius-md);
+  --card-shadow: none;
+  --timer-weight: 600;
+}

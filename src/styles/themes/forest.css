@@ -1,0 +1,70 @@
+[data-theme="forest"] {
+  color-scheme: light;
+  --color-canvas: #f3f0e7;
+  --color-surface: #fbf8f0;
+  --color-surface-2: #f1ede1;
+  --color-surface-3: #e8e2d3;
+  --color-ink: #1c2a22;
+  --color-ink-2: #3d4d42;
+  --color-muted: #56645a;
+  --color-rule: #c9c2b2;
+  --color-rule-strong: #8a957f;
+  --color-accent: #3e6b4a;
+  --color-accent-hover: #31583c;
+  --color-accent-ink: #f7f4ec;
+  --color-accent-text: #2f5d46;
+  --color-focus: #2f5d46;
+  --color-selection: #d8e6d2;
+  --color-success: #3e6b4a;
+  --color-success-surface: #e2ebdf;
+  --color-warning: #8a5a33;
+  --color-warning-surface: #f1e4d2;
+  --color-danger: #9a3d33;
+  --color-danger-surface: #f6e0da;
+  --color-info: #2f5d46;
+  --color-overlay: rgba(28, 42, 34, 0.45);
+  --color-cat-cp: #3e6b4a;
+  --color-cat-oss: #6e8b4a;
+  --color-cat-ai: #8a5a33;
+  --color-cat-speak: #b25e3e;
+  --color-cat-cp-surface: #e2ebdf;
+  --color-cat-oss-surface: #e9efdc;
+  --color-cat-ai-surface: #f1e4d2;
+  --color-cat-speak-surface: #f7e3d8;
+
+  --font-display: var(--font-newsreader), Georgia, serif;
+  --font-body: var(--font-karla), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+  --font-accent: var(--font-display);
+  --weight-display: 550;
+  --tracking-display: -0.02em;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --border-hair: 1px;
+  --border-strong: 1px;
+  --shadow-1: 0 8px 24px rgba(28, 42, 34, 0.06);
+  --shadow-2: 0 12px 32px rgba(28, 42, 34, 0.09);
+  --shadow-3: 0 18px 44px rgba(28, 42, 34, 0.12);
+  --texture-image: none;
+  --texture-opacity: 0;
+
+  --dur-fast: 200ms;
+  --dur-base: 260ms;
+  --dur-slow: 280ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-emphasis: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-character: calm;
+
+  --button-height: 46px;
+  --button-radius: var(--radius-md);
+  --input-radius: var(--radius-md);
+  --card-radius: var(--radius-lg);
+  --card-shadow: var(--shadow-1);
+  --timer-weight: 550;
+}

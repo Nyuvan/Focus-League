@@ -1,0 +1,70 @@
+[data-theme="minimal"] {
+  color-scheme: light;
+  --color-canvas: #fafaf8;
+  --color-surface: #ffffff;
+  --color-surface-2: #f4f3ef;
+  --color-surface-3: #ecebe6;
+  --color-ink: #17181a;
+  --color-ink-2: #3f4147;
+  --color-muted: #5f6168;
+  --color-rule: #d9d7d0;
+  --color-rule-strong: #a9a69d;
+  --color-accent: #b23a2a;
+  --color-accent-hover: #922a1e;
+  --color-accent-ink: #ffffff;
+  --color-accent-text: #9a2f22;
+  --color-focus: #1f4fd8;
+  --color-selection: #c9d9ff;
+  --color-success: #2f6b4f;
+  --color-success-surface: #e4f0e9;
+  --color-warning: #8a5a00;
+  --color-warning-surface: #f7ecd2;
+  --color-danger: #a83232;
+  --color-danger-surface: #f8e3e0;
+  --color-info: #1f4fd8;
+  --color-overlay: rgba(23, 24, 26, 0.48);
+  --color-cat-cp: #1f4fd8;
+  --color-cat-oss: #2f6b4f;
+  --color-cat-ai: #b23a2a;
+  --color-cat-speak: #8a5a00;
+  --color-cat-cp-surface: #e2eafb;
+  --color-cat-oss-surface: #e4f0e9;
+  --color-cat-ai-surface: #f8e3e0;
+  --color-cat-speak-surface: #f7ecd2;
+
+  --font-display: var(--font-newsreader), Georgia, serif;
+  --font-body: var(--font-hanken), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-accent: var(--font-display);
+  --weight-display: 550;
+  --tracking-display: -0.025em;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --border-hair: 1px;
+  --border-strong: 1px;
+  --shadow-1: none;
+  --shadow-2: none;
+  --shadow-3: none;
+  --texture-image: none;
+  --texture-opacity: 0;
+
+  --dur-fast: 140ms;
+  --dur-base: 180ms;
+  --dur-slow: 200ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-entrance: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-emphasis: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-character: still;
+
+  --button-height: 44px;
+  --button-radius: var(--radius-sm);
+  --input-radius: var(--radius-sm);
+  --card-radius: var(--radius-md);
+  --card-shadow: none;
+  --timer-weight: 550;
+}

@@ -1,0 +1,78 @@
+[data-theme="sketchbook"] {
+  color-scheme: light;
+  --color-canvas: #f6f0e4;
+  --color-surface: #fffbf3;
+  --color-surface-2: #f1e8d8;
+  --color-surface-3: #e8ddca;
+  --color-ink: #24221e;
+  --color-ink-2: #4a463d;
+  --color-muted: #5e5a50;
+  --color-rule: #c9bfae;
+  --color-rule-strong: #8e8372;
+  --color-accent: #b8492b;
+  --color-accent-hover: #a83d25;
+  --color-accent-ink: #fff8f0;
+  --color-accent-text: #a83d25;
+  --color-focus: #1f5fa8;
+  --color-selection: #f3d9a8;
+  --color-success: #356741;
+  --color-success-surface: #e7efdd;
+  --color-warning: #8a5a00;
+  --color-warning-surface: #f3e5c3;
+  --color-danger: #a83232;
+  --color-danger-surface: #f6deda;
+  --color-info: #1f5fa8;
+  --color-overlay: rgba(36, 34, 30, 0.45);
+  --color-cat-cp: #356a8a;
+  --color-cat-oss: #4f7a4a;
+  --color-cat-ai: #c94f32;
+  --color-cat-speak: #b8862f;
+  --color-cat-cp-surface: #dce8ee;
+  --color-cat-oss-surface: #e3edd9;
+  --color-cat-ai-surface: #f8dfd3;
+  --color-cat-speak-surface: #f3e8cc;
+
+  --font-display: var(--font-shantell), system-ui, sans-serif;
+  --font-body: var(--font-karla), system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+  --font-accent: var(--font-shantell), system-ui, sans-serif;
+  --weight-display: 600;
+  --tracking-display: -0.01em;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --border-hair: 1.5px;
+  --border-strong: 2px;
+  --shadow-1: 2px 3px 8px rgba(36, 34, 30, 0.12);
+  --shadow-2: 3px 5px 14px rgba(36, 34, 30, 0.16);
+  --shadow-3: 4px 8px 22px rgba(36, 34, 30, 0.2);
+  --card-border: 2px solid var(--color-ink);
+  --texture-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 27px,
+    rgba(36, 34, 30, 0.05) 27px,
+    rgba(36, 34, 30, 0.05) 28px
+  );
+  --texture-opacity: 0.5;
+  --texture-size: 100% 28px;
+
+  --dur-fast: 160ms;
+  --dur-base: 200ms;
+  --dur-slow: 240ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-entrance: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-emphasis: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --motion-character: playful;
+
+  --button-height: 46px;
+  --button-radius: var(--radius-md);
+  --input-radius: var(--radius-md);
+  --card-radius: var(--radius-md);
+  --card-shadow: var(--shadow-1);
+  --timer-weight: 500;
+}
