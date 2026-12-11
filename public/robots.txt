@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /enter
+Disallow: /recover
+Disallow: /leaderboard
+Disallow: /stats
+Disallow: /settings
+Disallow: /appearance

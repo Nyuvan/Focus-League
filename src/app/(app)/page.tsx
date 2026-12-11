@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getCurrentParticipant } from "@/lib/supabase/currentParticipant";
+import { isSupabaseConfigured } from "@/lib/env";
+import { getCurrentParticipantState } from "@/lib/supabase/currentParticipant";
 import { loadFocusDashboard } from "@/modules/focusSessions";
 import { FocusSessionPanel } from "@/modules/focusSessions";
 
@@ -14,21 +15,32 @@ const shortcuts = [
 ];
 
 export default async function FocusPage() {
-  const participant = await getCurrentParticipant();
+  const state = await getCurrentParticipantState();
+  const participant = state.status === "participant" ? state.participant : null;
+  const unavailable = state.status === "unavailable";
+  const configured = isSupabaseConfigured();
   let dashboard = null;
   let setupMessage = "";
   if (participant !== null) {
     try {
       dashboard = await loadFocusDashboard(participant.id);
-    } catch {
-      setupMessage = "The session database is not ready yet. Apply the latest local Supabase migration, then refresh this page.";
+    } catch (error) {
+      if (process.env.NODE_ENV === "development") console.error("Could not load focus dashboard:", error instanceof Error ? error.message : "unknown error");
+      setupMessage = "Your league session data could not be loaded. Saved sessions are not affected — refresh to try again.";
     }
   }
 
   return (
     <div className="mx-auto max-w-6xl">
+      {!configured && <p role="status" className="mb-4 rounded-md border border-warning bg-warning-surface p-4 text-small">League saving is not configured on this deployment. Timers run privately in this browser and are not scored.</p>}
+      {configured && unavailable && <p role="status" className="mb-4 rounded-md border border-warning bg-warning-surface p-4 text-small">The league database could not be reached. Timers cannot start until it is back — refresh in a moment. Nothing you have saved is affected.</p>}
       {setupMessage && <p role="status" className="mb-4 rounded-md border border-warning bg-warning-surface p-4 text-small">{setupMessage}</p>}
-      {dashboard ? (
+      {unavailable ? (
+        <section className="card p-6 sm:p-9">
+          <h1 className="type-h1">Focus is paused</h1>
+          <p className="reading mt-3 text-muted">Starting a timer needs the league connection. Try again once it is back.</p>
+        </section>
+      ) : dashboard ? (
         <FocusSessionPanel active={dashboard.active} today={dashboard.today} alias={participant?.alias ?? null} />
       ) : (
         <FocusSessionPanel

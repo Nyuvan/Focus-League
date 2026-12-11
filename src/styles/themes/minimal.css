@@ -55,11 +55,18 @@
   --dur-fast: 140ms;
   --dur-base: 180ms;
   --dur-slow: 200ms;
-  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-entrance: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-exit: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-emphasis: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-entrance: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-exit: cubic-bezier(0.2, 1, 0.3, 1);
+  --ease-emphasis: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-character: still;
+  --press-scale: 0.995;
+  --press-shift: 1px;
+  --hover-lift: 0px;
+  --reveal-offset: 4px;
+  --reveal-duration: 180ms;
+  --stagger-step: 18ms;
+  --progress-duration: 320ms;
 
   --button-height: 44px;
   --button-radius: var(--radius-sm);

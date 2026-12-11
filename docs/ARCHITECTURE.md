@@ -2,20 +2,20 @@
 
 **Status:** Task 01 deliverable. Pre-implementation.
 **Architecture style:** Modular monolith.
-**Deployment target:** Vercel (Next.js) + Supabase (PostgreSQL/Auth).
+**Deployment target:** Netlify (Next.js) + Supabase (PostgreSQL/Auth).
 **Rule:** No source code, migrations, or packages are created by this document. It defines the shape implementation must follow.
 
 ---
 
 ## 1. Architecture summary
 
-Focus League is a single deployable web application with clear internal modules. One Next.js application serves marketing pages, the authenticated app, and versioned HTTP endpoints. One Supabase project provides PostgreSQL, anonymous auth, and Row Level Security. Vercel hosts the application. There are no microservices, queues, Redis instances, or AI services in the MVP.
+Focus League is a single deployable web application with clear internal modules. One Next.js application serves marketing pages, the authenticated app, and versioned HTTP endpoints. One Supabase project provides PostgreSQL, anonymous auth, and Row Level Security. Netlify hosts the application. There are no microservices, queues, Redis instances, or AI services in the MVP.
 
 ```text
 Browser
   │  HTTPS, httpOnly cookies
   ▼
-Vercel edge / Next.js server
+Netlify edge / Next.js server
   ├── App Router pages (RSC) ── reads
   ├── Route handlers /api/v1 ── writes + reads
   ├── Server Actions ────────── form transports
@@ -48,12 +48,12 @@ Supabase
 
 | Layer | Choice | Status | Justification |
 |---|---|---|---|
-| Framework | Next.js (App Router) | CONFIRMED | Server rendering, route handlers, server actions, Vercel integration, one deployable. |
+| Framework | Next.js (App Router) | CONFIRMED | Server rendering, route handlers, server actions, Netlify integration, one deployable. |
 | Language | TypeScript (strict) | CONFIRMED | Type safety across domain, API, and database-generated types. |
 | Styling | Tailwind CSS | CONFIRMED | Token-driven utility layer; paired with CSS custom properties for themes. |
 | Database | Supabase PostgreSQL | CONFIRMED | Relational integrity, transactions, RLS, managed backups. |
 | Auth | Supabase Anonymous Auth | CONFIRMED | Passwordless anonymous identities without collecting PII. |
-| Hosting | Vercel | CONFIRMED | Next.js-native deployment, previews, environment secrets. |
+| Hosting | Netlify | CONFIRMED | Next.js-native deployment, previews, environment secrets. |
 | Unit/integration tests | Vitest | CONFIRMED | Fast TypeScript tests; works with local Supabase. |
 | End-to-end tests | Playwright | CONFIRMED | Browser journeys, accessibility checks, theme screenshots. |
 | Validation | Zod | CONFIRMED | Shared boundary schemas and typed env validation. |
@@ -76,10 +76,10 @@ Keep this list small. Every addition needs a named requirement.
 - Prisma, Drizzle, or another ORM. Supabase's generated types plus SQL RPCs are sufficient and keep the data path transparent.
 - A client state library (Redux, Zustand, Jotai). React state and server data are enough.
 - A component library that imposes its own visual language. Components are built on the token contract.
-- Redis, queues, Kafka, or a separate worker. Postgres and Vercel functions cover MVP needs.
+- Redis, queues, Kafka, or a separate worker. Postgres and Netlify functions cover MVP needs.
 - AI APIs, embeddings, or recommendation services.
 - Third-party analytics, session replay, or ad pixels.
-- Sentry or another error tracker until the privacy and scrubbing policy is approved. Vercel/Supabase logs cover the first milestone.
+- Sentry or another error tracker until the privacy and scrubbing policy is approved. Netlify/Supabase logs cover the first milestone.
 
 ### Version policy
 
@@ -129,7 +129,7 @@ Keep this list small. Every addition needs a named requirement.
 - Stores scoring policy versions.
 - Provides indexed leaderboard queries.
 
-### 3.5 Vercel
+### 3.5 Netlify
 
 - Builds and deploys the Next.js app.
 - Injects environment variables per environment.
@@ -482,7 +482,7 @@ MVP has no required background worker:
 - Session expiry is lazy: evaluated on start, end, heartbeat, and read.
 - Leaderboards are computed on read from indexed awards.
 - Rate-limit buckets expire lazily and are cleaned opportunistically.
-- If a scheduled cleanup is needed, use Supabase `pg_cron` (same database) rather than a new service. A Vercel Cron route is acceptable only if the deployment plan supports the required frequency.
+- If a scheduled cleanup is needed, use Supabase `pg_cron` (same database) rather than a new service. A Netlify Cron route is acceptable only if the deployment plan supports the required frequency.
 - Any future job must be idempotent and safe to run twice.
 
 ### 7.6 Caching
@@ -1067,8 +1067,8 @@ No deployment from a failing pipeline. Preview deployments require the same migr
 | Environment | App | Database/Auth | Purpose |
 |---|---|---|---|
 | Local | `next dev` | Supabase CLI local stack | Development and integration tests |
-| Preview | Vercel preview | Separate Supabase project or isolated schema | PR review; never production data |
-| Production | Vercel production | Supabase production | Live |
+| Preview | Netlify preview | Separate Supabase project or isolated schema | PR review; never production data |
+| Production | Netlify production | Supabase production | Live |
 
 - Separate Supabase projects for preview and production. Do not share a database across environments.
 - Environment variables validated at boot with Zod. Missing/invalid values fail fast with a safe message.
@@ -1077,7 +1077,7 @@ No deployment from a failing pipeline. Preview deployments require the same migr
 - Domain: apex + `www` redirect; HSTS; no mixed content.
 - Backups: daily in MVP; PITR before paid launch or significant scale.
 - Migrations: forward-only in production, reviewed, with a rollback plan. Destructive migrations require a backup and explicit approval.
-- Rollback: Vercel instant rollback for app; database rollback via migration plan or PITR. Never "fix forward" blindly on data loss.
+- Rollback: Netlify instant rollback for app; database rollback via migration plan or PITR. Never "fix forward" blindly on data loss.
 
 ### 12.1 Observability
 

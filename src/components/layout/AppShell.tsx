@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ThemePreviewBar } from "@/modules/theming";
-import { getCurrentParticipant } from "@/lib/supabase/currentParticipant";
+import { getCurrentParticipantState } from "@/lib/supabase/currentParticipant";
 import { NavLink } from "./NavLink";
 
 function Wordmark() {
@@ -22,7 +22,8 @@ function Wordmark() {
  * Appearance is reachable in both. No competing primary action in chrome.
  */
 export async function AppShell({ children }: { children: ReactNode }) {
-  const participant = await getCurrentParticipant();
+  const state = await getCurrentParticipantState();
+  const participant = state.status === "participant" ? state.participant : null;
 
   return (
     <div className="shell-layout bg-canvas text-ink">
@@ -48,6 +49,8 @@ export async function AppShell({ children }: { children: ReactNode }) {
           <p className="text-small mt-auto pt-10">
             Signed in as <strong>{participant.alias}</strong>
           </p>
+        ) : state.status === "unavailable" ? (
+          <p className="text-caption text-muted mt-auto pt-10">League connection unavailable. Nothing new will be scored until it is back.</p>
         ) : (
           <p className="text-caption text-muted mt-auto pt-10">
             <Link href="/enter" className="text-accent-text font-semibold">
@@ -63,7 +66,11 @@ export async function AppShell({ children }: { children: ReactNode }) {
           <Wordmark />
           <span className="flex items-center gap-4">
             {participant !== null ? (
-              <span className="text-small font-semibold">{participant.alias}</span>
+              <Link href="/settings" aria-label={`${participant.alias}, settings`} className="text-small text-ink font-semibold no-underline hover:underline">
+                {participant.alias}
+              </Link>
+            ) : state.status === "unavailable" ? (
+              <span className="text-small text-muted">League offline</span>
             ) : (
               <Link href="/enter" className="text-accent-text text-small font-semibold no-underline">
                 Enter

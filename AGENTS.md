@@ -2,7 +2,7 @@
 
 **Project:** Focus League
 **Scope:** Every human and AI agent working in this repository.
-**Status:** Foundation, theming, and browser-bound anonymous identity implemented under current owner-approved MVP defaults (DECISIONS.md §1A). Public launch remains gated on age gate, launch jurisdictions, and retention policies.
+**Status:** Foundation, theming, and browser-bound anonymous identity implemented under current owner-approved MVP defaults (DECISIONS.md §1A). Milestone 1A (repository hygiene, Netlify deployment config, security headers, CI) is complete; migration repair and credential verification are gated for Phase 1B (HANDOFF.md). Public launch remains gated on age gate, launch jurisdictions, and retention policies.
 
 Read this file before changing code, schema, design, or dependencies. It is the operating contract. Product behaviour is defined by `docs/PRODUCT.md`, `docs/DOMAIN.md`, `docs/ARCHITECTURE.md`, `docs/SECURITY.md`, `docs/DESIGN.md`, and `docs/DECISIONS.md`.
 
@@ -227,23 +227,18 @@ Every change needs tests proportional to its risk. At minimum:
 - Every new theme adds token-completeness, contrast, visual, and reduced-motion checks.
 - Every new API route adds auth, validation, rate-limit, and error-shape tests.
 
-### Commands (intended, not yet available)
-
-These are the expected scripts once scaffolding is approved. They do not exist yet.
+### Commands (actual, npm — `package-lock.json` is the lockfile)
 
 ```bash
-pnpm install
-pnpm dev
-pnpm typecheck
-pnpm lint
-pnpm test:unit
-pnpm test:integration
-pnpm test:e2e
-pnpm test:a11y
-pnpm build
+npm ci            # install exactly from the lockfile
+npm run dev
+npm run lint      # currently aliases `tsc --noEmit`; no ESLint dependency yet (DECISIONS.md §1B, 1A-006)
+npm run typecheck
+npm run test:unit
+npm run build
 ```
 
-Do not claim a command works until it has been run in this repository.
+`test:integration`, `test:e2e`, and `test:a11y` do **not** exist yet. CI (`.github/workflows/ci.yml`) runs lint, typecheck, unit tests, and the production build with no secrets. Do not claim a command works until it has been run in this repository.
 
 ---
 
@@ -452,6 +447,10 @@ Task 01 created only:
 No application code, packages, migrations, deployments, OpenCode configuration, or skill files were created or modified.
 
 The next milestone requires approval. Recommended: a decision review gate on the provisional rules and the five theme directions, followed by a foundation milestone that scaffolds the app, local Supabase, CI, anonymous identity, RLS, and the theme token pipeline. Do not start it until the product owner says so.
+
+### Milestone 1A note (2026-12-11)
+
+Repository hygiene only — no scoring, session, or authentication behaviour changed: `supabase/.temp/` local credentials untracked and ignored (history not rewritten; rotation verification pending, HANDOFF.md), Netlify is the deployment target (`netlify.toml`, DECISIONS.md §1B), `.env.example` documents every variable, private pages are `noindex` with `public/robots.txt`, CSP is report-only, and CI runs lint/typecheck/unit/build. Historical migrations were not modified; the repair proposal and Phase 1B approvals are in `HANDOFF.md` / `TASKS.md`. Do not start Phase 1B until the product owner approves it.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

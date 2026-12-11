@@ -57,10 +57,12 @@ export function FocusSessionPanel({ active: initialActive, today: initialToday, 
     }
   }, [alias, setToday]);
 
-  const visibleActive = active ?? localActive;
+  // The private browser timer is a signed-out feature only; a league member
+  // must never be silently downgraded to a session that cannot score.
+  const visibleActive = alias === null ? localActive : active;
   useEffect(() => {
     if (visibleActive === null) { setSessionNote(""); return; }
-    const currentNote = localActive?.note ?? ("intent" in visibleActive ? visibleActive.intent ?? "" : "");
+    const currentNote = (alias === null ? localActive?.note : null) ?? ("intent" in visibleActive ? visibleActive.intent ?? "" : "");
     try { setSessionNote(window.localStorage.getItem(noteDraftKey(visibleActive.id)) ?? currentNote); }
     catch { setSessionNote(currentNote); }
   }, [visibleActive?.id]);
@@ -75,7 +77,7 @@ export function FocusSessionPanel({ active: initialActive, today: initialToday, 
     return () => window.clearInterval(id);
   }, [visibleActive?.id, visibleActive?.startedAt, serverOffset]);
 
-  function startLocal(fallbackMessage = "") {
+  function startLocal() {
     const now = new Date().toISOString();
     const session: LocalSession = { id: crypto.randomUUID(), categoryId, startedAt: now, expiresAt: new Date(Date.now() + 185 * 60_000).toISOString(), serverNow: now, note: "" };
     setLocalActive(session);
@@ -85,7 +87,6 @@ export function FocusSessionPanel({ active: initialActive, today: initialToday, 
     setServerOffset(0);
     try { window.localStorage.setItem(LOCAL_ACTIVE_KEY, JSON.stringify(session)); }
     catch { setMessage("Your browser could not keep this timer after a refresh. Keep this tab open until you save it."); return; }
-    if (fallbackMessage) setMessage(fallbackMessage);
   }
 
   function start() {
@@ -100,8 +101,7 @@ export function FocusSessionPanel({ active: initialActive, today: initialToday, 
     startTransition(async () => {
       const response = await startSessionAction({ categoryId, requestId: crypto.randomUUID() });
       if (!response.ok) {
-        if (response.message.includes("maximum number")) { setMessage(response.message); return; }
-        startLocal("League saving is unavailable, so this session is running privately in this browser and won’t add points.");
+        setMessage(response.message);
         return;
       }
       setActive(response.value);
@@ -178,6 +178,7 @@ export function FocusSessionPanel({ active: initialActive, today: initialToday, 
   }
 
   const categoryLabel = SESSION_CATEGORIES.find((item) => item.id === (visibleActive?.categoryId ?? categoryId))?.label;
+  const qualifyingPct = Math.min(100, Math.round((elapsed / 1800) * 100));
 
   return (
     <div className="mx-auto max-w-6xl">
@@ -190,7 +191,7 @@ export function FocusSessionPanel({ active: initialActive, today: initialToday, 
       </div>}
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(18rem,0.85fr)]">
-        <section aria-labelledby="timer-heading" className="card relative overflow-hidden p-6 sm:p-9">
+        <section aria-labelledby="timer-heading" data-running={visibleActive ? "true" : "false"} className="card focus-card relative overflow-hidden p-6 sm:p-9">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {alias === null
               ? <h2 id="timer-heading" className="type-h3">Focus session</h2>
@@ -204,9 +205,19 @@ export function FocusSessionPanel({ active: initialActive, today: initialToday, 
           <p className="focus-home-clock numeric mt-1 tabular-nums" aria-label={visibleActive ? `Elapsed time ${formatElapsed(elapsed)}` : "Elapsed time zero"}>
             {formatElapsed(visibleActive ? elapsed : 0)}
           </p>
+          {visibleActive && (
+            <div className="mt-4 max-w-xl">
+              <div className="h-1.5 overflow-hidden rounded-full bg-surface-3" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={qualifyingPct} aria-label="Progress toward the 30-minute qualifying time">
+                <div className="h-full w-full origin-left rounded-full bg-accent focus-progress" style={{ transform: `scaleX(${qualifyingPct / 100})` }} />
+              </div>
+              <p className="text-small mt-2 tabular-nums text-muted">
+                {elapsed < 1800 ? `${formatElapsed(elapsed)} of 30:00 to qualify` : "Qualified — this session scores when you end it"}
+              </p>
+            </div>
+          )}
 
           {visibleActive ? (
-            <div className="mt-6 border-t border-rule pt-5">
+            <div className="reveal-in mt-6 border-t border-rule pt-5">
               <p className="font-semibold">{categoryLabel}</p>
               <p className="reading mt-1 text-small text-muted">{localActive ? alias === null ? "This session is saved privately in this browser. Enter the league to submit future sessions for points." : "This session is saved privately in this browser and won’t add league points." : "Thirty minutes qualifies for points. You can end at any time."}</p>
               <label className="field-label mt-5 block">
@@ -254,7 +265,7 @@ export function FocusSessionPanel({ active: initialActive, today: initialToday, 
             </div>
           )}
           {message && <p role="status" className={`mt-4 text-small ${localActive ? "text-muted" : "text-danger"}`}>{message}</p>}
-          {result && <div role="status" className="mt-4 rounded-md border border-rule bg-surface-2 p-4">
+          {result && <div role="status" data-qualified={result.status === "completed"} className="completion reveal-in mt-4 rounded-md border border-rule bg-surface-2 p-4">
             {resultIsLocal ? <><p className="font-semibold">{result.status === "completed" ? `Session saved here · ${Math.floor(result.durationSeconds / 60)} minutes` : "Session saved here · under 30 minutes"}</p><p className="text-small mt-1 text-muted">{alias === null ? "This private browser session does not add league points. Enter the league to submit future sessions." : "This private browser session does not add league points. League history and this device’s private history are kept separate."}</p></> : null}
             {!resultIsLocal && alias !== null && <>
             {result.status === "completed" ? <><p className="font-semibold">Session saved · {Math.floor(result.durationSeconds / 60)} minutes · {result.pointsAwarded} points</p><p className="text-small mt-1 text-muted">{result.capApplied ? "Today’s 300 point cap limited this award." : "Your score was added to today’s total."}</p></> : result.status === "too_short" ? <><p className="font-semibold">Session saved · under 30 minutes · 0 points</p><p className="text-small mt-1 text-muted">It’s recorded, but only sessions of 30 minutes or more qualify for points.</p></> : <p className="font-semibold">Session {result.status} · 0 points</p>}

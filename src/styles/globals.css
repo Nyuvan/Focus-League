@@ -162,21 +162,27 @@ body {
   line-height: 1.2;
   cursor: pointer;
   white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   transition:
     background-color var(--dur-fast) var(--ease-standard),
     border-color var(--dur-fast) var(--ease-standard),
     color var(--dur-fast) var(--ease-standard),
-    transform var(--dur-fast) var(--ease-standard);
+    transform var(--dur-fast) var(--ease-entrance);
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: scale(var(--press-scale)) translateY(var(--press-shift));
+  transition-duration: var(--dur-instant);
 }
 
-@media (hover: none) {
-  .btn:active {
-    transform: none;
-  }
+.btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn[disabled]:active {
+  transform: none;
 }
 
 .btn-primary {
@@ -216,15 +222,6 @@ body {
   }
 }
 
-.btn[disabled] {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.btn[disabled]:active {
-  transform: none;
-}
-
 /* Cards and panels: one elevation strategy per theme, no nesting. */
 .card {
   background: var(--color-surface);
@@ -232,6 +229,10 @@ body {
   border-radius: var(--card-radius);
   box-shadow: var(--card-shadow);
   padding: var(--card-padding);
+  transition:
+    background-color var(--dur-base) var(--ease-standard),
+    border-color var(--dur-base) var(--ease-standard),
+    box-shadow var(--dur-base) var(--ease-standard);
 }
 
 .chip {
@@ -319,6 +320,9 @@ body {
   position: sticky;
   inset-block-start: 0;
   block-size: 100dvh;
+  transition:
+    background-color var(--dur-base) var(--ease-standard),
+    border-color var(--dur-base) var(--ease-standard);
 }
 
 .shell-topbar {
@@ -333,6 +337,9 @@ body {
   position: sticky;
   inset-block-start: 0;
   z-index: var(--z-sticky);
+  transition:
+    background-color var(--dur-base) var(--ease-standard),
+    border-color var(--dur-base) var(--ease-standard);
 }
 
 .shell-bottomnav {
@@ -343,10 +350,14 @@ body {
   border-block-start: var(--border-hair) solid var(--color-rule);
   background: var(--color-surface);
   padding-block-end: env(safe-area-inset-bottom);
+  transition:
+    background-color var(--dur-base) var(--ease-standard),
+    border-color var(--dur-base) var(--ease-standard);
 }
 
 .shell-bottomnav a {
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -379,6 +390,7 @@ body {
 }
 
 .nav-link {
+  position: relative;
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -387,6 +399,8 @@ body {
   color: var(--color-ink-2);
   font-weight: var(--weight-strong);
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   transition:
     background-color var(--dur-fast) var(--ease-standard),
     color var(--dur-fast) var(--ease-standard);
@@ -399,10 +413,24 @@ body {
   }
 }
 
+.nav-link:active {
+  background: var(--color-surface-3);
+}
+
 .nav-link[aria-current="page"] {
   background: var(--color-surface-2);
   color: var(--color-ink);
   box-shadow: inset 0 0 0 var(--border-hair) var(--color-rule-strong);
+}
+
+.shell-rail .nav-link[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 10px;
+  inset-inline-start: 0;
+  inline-size: 2px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
 }
 
 /* Sticky preview bar (DESIGN §10.1). */
@@ -419,7 +447,14 @@ body {
 .theme-card-body {
   transition:
     border-color var(--dur-fast) var(--ease-standard),
-    background-color var(--dur-fast) var(--ease-standard);
+    background-color var(--dur-fast) var(--ease-standard),
+    transform var(--dur-fast) var(--ease-entrance);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .theme-card-input:not(:checked) + .theme-card-body:hover {
+    transform: translateY(calc(var(--hover-lift) * -1));
+  }
 }
 
 .theme-card-input:focus-visible + .theme-card-body {
@@ -444,18 +479,170 @@ body {
   border: 0;
 }
 
+/* Motion layer: one-time reveals, driven by the character presets. */
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-offset));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes draw-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes bar-rise {
+  from {
+    opacity: 0.35;
+    transform: scaleY(0.08);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+.reveal-in {
+  animation: reveal-in var(--reveal-duration) var(--ease-entrance) both;
+}
+
+.stat-tile {
+  animation: reveal-in var(--reveal-duration) var(--ease-entrance) both;
+}
+
+.chart-bar {
+  transform-origin: bottom;
+  animation: bar-rise var(--reveal-duration) var(--ease-entrance) both;
+}
+
+.stat-tile,
+.chart-bar {
+  animation-delay: calc(var(--i, 0) * var(--stagger-step));
+}
+
+/* Timer progress follows data with a short linear glide; the clock never animates. */
+.focus-progress {
+  transform-origin: left;
+  transition: transform var(--progress-duration) linear;
+}
+
+/* Focus mode: one accent rail draws in when a session starts. */
+.focus-card::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 2px;
+  background: var(--color-accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  opacity: 0;
+  transition:
+    transform var(--reveal-duration) var(--ease-entrance),
+    opacity var(--dur-fast) linear;
+}
+
+.focus-card[data-running="true"]::after {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
+/* Session completion: a single rule draws across, once. */
+.completion {
+  position: relative;
+  overflow: hidden;
+}
+
+.completion::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 2px;
+  background: var(--color-accent);
+  transform-origin: left;
+  animation: draw-line var(--reveal-duration) var(--ease-emphasis) both;
+}
+
+.completion[data-qualified="false"]::before {
+  background: var(--color-rule-strong);
+}
+
+/* Same-route swap on the leaderboard: the board crossfades, the page holds still. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(root) {
+  opacity: 0;
+}
+
+::view-transition-group(leaderboard-content) {
+  animation-duration: var(--dur-fast);
+}
+
+::view-transition-old(leaderboard-content) {
+  animation: fade-out var(--dur-fast) var(--ease-exit) both;
+}
+
+::view-transition-new(leaderboard-content) {
+  animation: fade-in var(--reveal-duration) var(--ease-entrance) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .reveal-in,
+  .stat-tile,
+  .chart-bar,
+  .completion::before {
+    animation-name: fade-in !important;
+  }
+
+  .chart-bar,
+  .focus-card[data-running="true"]::after {
+    transform: none !important;
   }
 
   .btn:active {
     transform: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
   }
 }
 

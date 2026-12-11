@@ -58,7 +58,7 @@ This document is a design contract. It does not replace a formal security review
 [Untrusted browser]
       │  HTTPS + cookies
       ▼
-[Vercel edge / Next.js server]  ← trusted compute, but logs are sensitive
+[Netlify edge / Next.js server]  ← trusted compute, but logs are sensitive
       │  TLS + JWT / service role
       ▼
 [Supabase Auth]  ← issues identity
@@ -372,7 +372,7 @@ The Supabase publishable key is public. A determined caller can invoke any grant
 - RLS and function grants are the real authorization boundary; Next.js checks are convenience and defence in depth.
 - Sensitive lifecycle RPCs must enforce per-Participant limits inside the database (or via a database rate-limit function), not only in the route handler.
 - Recovery functions must enforce `failed_attempts`/`locked_until` in the database, so direct calls cannot bypass lockout.
-- The public leaderboard RPC must be either participants-only, or granted to `anon` with a hard result bound (top 100, no offset, no search). If it is public, accept that a scraper can call it directly: Postgres cannot hash a client IP on the PostgREST path, so a database IP rate limit is not enforceable. Edge rate limiting applies only to the Vercel route and is bypassable. Do not claim a control that does not exist; treat this as load mitigation and public-data acceptance.
+- The public leaderboard RPC must be either participants-only, or granted to `anon` with a hard result bound (top 100, no offset, no search). If it is public, accept that a scraper can call it directly: Postgres cannot hash a client IP on the PostgREST path, so a database IP rate limit is not enforceable. Edge rate limiting applies only to the Netlify route and is bypassable. Do not claim a control that does not exist; treat this as load mitigation and public-data acceptance.
 - Never grant a sensitive function to `anon`. Audit `pg_proc` grants and table grants in CI.
 - Set statement timeouts and bounded result limits on all exposed read functions.
 
@@ -554,7 +554,7 @@ Legal review must confirm the applicable jurisdictions (GDPR, UK GDPR, CCPA/CPRA
 
 ### 8.8 International transfers
 
-- Supabase and Vercel regions must be chosen and documented.
+- Supabase and Netlify regions must be chosen and documented.
 - If serving the EU/UK, confirm the data processing agreement and transfer mechanism.
 - Avoid unnecessary third-party processors in the MVP.
 
@@ -581,6 +581,7 @@ Notes:
 - A nonce-based CSP is required for the pre-paint theme script. Avoid `unsafe-inline` for scripts.
 - If a style requires inline CSS variables for theme preview, use a nonce or a CSSOM property rather than `unsafe-inline`.
 - Verify the CSP with the browser console and automated tests; a broken CSP that blocks the app is a release blocker.
+- Implementation status (2026-12-11, Phase 1B): headers ship via `netlify.toml` with CSP in **report-only** mode. Enforcing the nonce policy above requires middleware nonce generation plus propagation to the pre-paint theme script, verified in a real browser before enforcement. The theme script text is constant (so it is hashable), but Next.js inline scripts still need the per-request nonce; do not enforce with `'unsafe-inline'` gaps untested.
 - Do not add third-party domains to `connect-src` without a privacy review.
 
 ### 9.2 CSRF
@@ -630,6 +631,7 @@ Notes:
 - Enable secret scanning in CI and GitHub.
 - Do not commit `.env` files. Provide `.env.example` with names and placeholders only.
 - Do not print secrets in error messages, logs, or build output.
+- Exposure record (2026-12-11): local Supabase CLI credentials under `supabase/.temp/` were previously committed and pushed (commit `657f5f1`). They were untracked and ignored in Phase 1A; history was **not** rewritten. The file classifies as local-stack generated material (Docker-internal URLs), but hosted credentials must be compared by the owner before assuming no rotation is needed — safe comparison checklist and rotation triggers are in `HANDOFF.md`. If any hosted credential matches, rotate it (JWT secret, service-role and publishable keys, DB password) and update every environment that referenced it.
 
 ### 9.8 Dependencies
 
@@ -652,7 +654,7 @@ None in the MVP. If theme artwork or avatars are added later, require type/size 
 ### 10.1 Access
 
 - Production database access is limited to named operators with MFA.
-- Service-role keys are stored in Vercel/Supabase secret managers, not in a password manager shared note.
+- Service-role keys are stored in Netlify/Supabase secret managers, not in a password manager shared note.
 - No production data in local or preview environments.
 - Admin actions (void, suspend, delete) require an authenticated operator and an audit record. The MVP may implement these as SQL runbooks rather than a UI, but the audit requirement remains.
 - Break-glass access is logged and reviewed.

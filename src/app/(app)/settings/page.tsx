@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SettingsIdentity } from "@/modules/identity";
-import { getCurrentParticipant } from "@/lib/supabase/currentParticipant";
+import { getCurrentParticipantState } from "@/lib/supabase/currentParticipant";
 
 export const metadata: Metadata = { title: "Settings" };
 
 export default async function SettingsPage() {
-  const participant = await getCurrentParticipant();
+  const state = await getCurrentParticipantState();
+  const participant = state.status === "participant" ? state.participant : null;
 
   return (
     <div>
@@ -30,11 +31,14 @@ export default async function SettingsPage() {
         <h2 id="account-heading" className="type-h3">
           Account
         </h2>
-        {participant !== null ? (
+        {state.status === "unavailable" ? (
+          <p className="text-muted reading mt-3">
+            The league database could not be reached, so your account details cannot be shown right now. Nothing has changed — refresh in a moment.
+          </p>
+        ) : participant !== null ? (
           <>
             <p className="reading mt-3">
-              Signed in as <strong>{participant.alias}</strong>. Sessions and scoring arrive in the next
-              milestone.
+              Signed in as <strong>{participant.alias}</strong>. Your sessions, scores and private history are tied to this browser.
             </p>
             <SettingsIdentity alias={participant.alias} />
           </>

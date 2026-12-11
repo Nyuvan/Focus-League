@@ -1,0 +1,3 @@
+-- Intentionally empty (Milestone 1A).
+-- Reference categories are inserted by the focus_sessions migration.
+-- Do not add demo participants or fake leaderboard rows here.

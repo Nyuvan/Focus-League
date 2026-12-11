@@ -164,13 +164,18 @@ Category colour is never the only signal. Every category chip carries its name; 
 | `--dur-fast` | 120–160ms; hover/press |
 | `--dur-base` | 180–240ms; standard enter/exit |
 | `--dur-slow` | 260–320ms; theme-specific reveal |
-| `--ease-standard` | Most transitions |
-| `--ease-entrance` | Elements entering |
-| `--ease-exit` | Elements leaving |
-| `--ease-emphasis` | One authored moment |
-| `--motion-character` | Documentation token: still / precise / playful / calm / ink |
+| `--ease-standard` | Hover, colour and theme crossfades (gentle in-out) |
+| `--ease-entrance` | Elements arriving (strong ease-out) |
+| `--ease-exit` | Elements leaving (brief, also ease-out; never ease-in) |
+| `--ease-emphasis` | One authored moment; the only overshoot curve |
+| `--motion-character` | still / precise / playful / calm / ink; themes map it to the presets below |
+| `--press-scale`, `--press-shift` | Button press depth |
+| `--hover-lift` | Theme-card hover travel; `0px` where the character is still |
+| `--reveal-offset`, `--reveal-duration` | One-time entrance distance and length |
+| `--stagger-step` | Delay between sibling reveals (14–48ms by character) |
+| `--progress-duration` | Linear glide for the timer's qualifying bar; always under 1s |
 
-Rules: animate `transform` and `opacity` only for UI motion. Never animate `width`, `height`, `top`, `left`, or `transition: all`. Reduced motion sets all durations to near-zero and removes transforms; content is visible by default.
+Rules: animate `transform` and `opacity` only for UI motion. Never animate `width`, `height`, `top`, `left`, or `transition: all`. Reduced motion sets all durations and delays to near-zero, swaps reveals to opacity-only, and removes press/hover transforms; content is visible by default. Reveals run once on mount; no perpetual decorative motion.
 
 ### 3.5 Component tokens
 
@@ -315,7 +320,7 @@ All faces are Google Fonts/OFL or otherwise licensed for web use. Self-host thro
 
 **Leaderboard**
 - Period toggle (Daily / Weekly), scope tabs (Overall + four categories).
-- Table: position, alias, score. Session count and active days are private and never appear publicly. On mobile, keep position, alias, score visible.
+- Table: position, alias, score, credited focus time. Session count and active days are private and never appear publicly. On mobile, keep position, alias, score and time visible.
 - Own row pinned if outside top 100, with a "You" label and a tinted background (not a one-sided bar).
 - Period label and "League periods use UTC" note.
 - Empty state: one line, one explanation, one action.
@@ -535,7 +540,8 @@ All faces are Google Fonts/OFL or otherwise licensed for web use. Self-host thro
 
 ### 7.5 Leaderboard
 
-- Columns: position, alias, score, period/category label. Session count and active days are private and never appear publicly. On mobile, position + alias + score remain visible.
+- Columns: position, alias, score, credited focus time, period/category label. Session count and active days are private and never appear publicly. On mobile, position + alias + score + time remain visible.
+- Credited time is summed from the same `score_awards` rows as score (server-side, same period/scope), so the two can never disagree; format as `42h 30m`.
 - Score uses tabular numerals and the mono face.
 - Ties show the same number and a subtle "=" or "tied" label in the row detail, not a different rank.
 - Own row: tinted background + "You" text label. No one-sided bar.

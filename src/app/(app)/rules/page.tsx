@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Rules" };
+// Static scoring rules with no participant data: publicly indexable,
+// unlike the rest of the (app) shell which inherits noindex.
+export const metadata: Metadata = { title: "Rules", robots: { index: true, follow: true } };
 
 const RULES: { heading: string; body: string }[] = [
   {

@@ -106,16 +106,28 @@
   --focus-offset: 2px;
   --focus-color: var(--color-focus);
 
-  /* Motion defaults. */
+  /* Motion defaults (MINIMAL "still"). Easing roles are distinct:
+     standard = hover/colour, entrance = arriving, exit = leaving,
+     emphasis = the one authored moment. */
   --dur-instant: 60ms;
   --dur-fast: 140ms;
   --dur-base: 180ms;
   --dur-slow: 200ms;
-  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-entrance: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-exit: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-emphasis: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-entrance: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-exit: cubic-bezier(0.2, 1, 0.3, 1);
+  --ease-emphasis: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-character: still;
+
+  /* Motion presets derived from the character (themes override).
+     Still: minimal travel, quiet press, no hover lift. */
+  --press-scale: 0.995;
+  --press-shift: 1px;
+  --hover-lift: 0px;
+  --reveal-offset: 4px;
+  --reveal-duration: 180ms;
+  --stagger-step: 18ms;
+  --progress-duration: 320ms;
 
   /* Component tokens resolve from semantic tokens in every theme. */
   --button-height: 44px;

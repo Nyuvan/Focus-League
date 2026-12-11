@@ -19,7 +19,7 @@ Decision states:
 | D-001 | The product is Focus League, an independent anonymous productivity competition. | Do not copy or depend on another repository or application. |
 | D-002 | Responsive web application. | No native app in the MVP. Desktop and mobile share one codebase. |
 | D-003 | Modular monolith architecture. | One Next.js deployable with explicit internal modules; no microservices. |
-| D-004 | Proposed stack: Next.js, TypeScript, Tailwind CSS, Supabase PostgreSQL, Supabase Anonymous Auth, Vercel, Vitest, Playwright, Zod. | These are the default choices unless a demonstrated requirement forces a change. |
+| D-004 | Proposed stack: Next.js, TypeScript, Tailwind CSS, Supabase PostgreSQL, Supabase Anonymous Auth, Vercel, Vitest, Playwright, Zod. | These are the default choices unless a demonstrated requirement forces a change. Hosting superseded 2026-12-11: Netlify (§1B). |
 | D-005 | Identity is an automatically generated anonymous alias, optionally customisable. | No real name/email/phone required; alias is the public identity. |
 | D-006 | Competition is a global leaderboard with category filters. | No private leagues or teams in the MVP. |
 | D-007 | Recovery uses a private recovery code. | Lost code + lost session means unrecoverable data; must be warned. |
@@ -64,6 +64,40 @@ The product owner approved the following defaults for the MVP. They supersede th
 | 2026-12-10 owner update | Recovery codes and recovery screens are removed from the MVP. New participants use a browser-bound anonymous identity; clearing site data or changing devices loses access. No recovery credential is created or exposed. Existing recovery rows are retained, and client execution of recovery RPCs is revoked. This supersedes O-007 and P-023–P-029 for the MVP. |
 
 Still open and gating **public launch** (not the current preview milestones): O-001 age gate and launch jurisdictions, O-017 recovery pepper rotation strategy (MVP uses one versioned, environment-scoped pepper), O-020 retention periods, and O-011/O-013 moderation and historical-snapshot semantics. Historical boards are outside the MVP.
+
+## 1B. Milestone 1A operational decisions (2026-12-11)
+
+Repository hygiene, security headers, and reproducible development. No scoring, session, or authentication behaviour changed.
+
+| ID | Decision |
+|---|---|
+| 1A-001 | Hosting is **Netlify** (live at `https://focus-league.netlify.app`). This supersedes Vercel in D-004, ARCHITECTURE.md, and SECURITY.md. Build settings and security headers live in `netlify.toml`; environment variables remain manual Netlify settings. |
+| 1A-002 | Package manager is **npm** with the committed `package-lock.json` (`npm ci`). No pnpm/yarn lockfile exists. |
+| 1A-003 | `supabase/.temp/` (local CLI state containing generated local credentials) is untracked and ignored. Git history was **not** rewritten; whether those credentials need rotation depends on whether they were ever reused outside the local stack — verification is a Phase 1B gate (HANDOFF.md). |
+| 1A-004 | CSP ships **report-only** first (`netlify.toml`). Enforcement requires a nonce/hash strategy for the inline theme-init script in `src/app/layout.tsx`; that is a Phase 1B approval. |
+| 1A-005 | Historical migrations were **not** modified in 1A. The migration-order repair (roles/`participants` created after their first use) is proposed in HANDOFF.md and gated for Phase 1B. |
+| 1A-006 | `npm run lint` currently aliases `tsc --noEmit` because no ESLint dependency exists in the lockfile and 1A adds no dependencies. Adding ESLint is a separate dependency approval. |
+
+## 1C. Phase 1B decisions (2026-12-11)
+
+Investigation-driven; no production database was touched and no remote migration was executed.
+
+| ID | Decision |
+|---|---|
+| 1B-001 | Migration repair is **one new idempotent prerequisites migration** (`20261209000000_prerequisites.sql`) placed first: it creates the two definer roles, the `session_user` membership grants, schema CREATE grants, and `public.participants` (verbatim copy) — exactly the objects the later migrations assumed. Squashing and editing/reordering applied migrations are rejected. Verified on a fresh local `supabase db reset` (8/8 migrations, RLS/permission checks pass). Applying it remotely is gated on the inventory/backup procedure and a Supabase branch test (HANDOFF.md). |
+| 1B-002 | ESLint is **deferred**: `eslint-config-next@16.5.1` declares peer `typescript >=4.8.4 <6.1.0`, but this project is on TypeScript 7. Adopting it today would require a TypeScript downgrade or `--legacy-peer-deps`. `lint` stays as the `tsc --noEmit` alias; revisit when the config supports TS 7. Do not downgrade TypeScript for linting. |
+| 1B-003 | CSP enforcement is **deferred**; report-only stays. The theme-init script is a constant string (hashable), but Next.js inline scripts still need a middleware-generated nonce propagated per request. That is implementable (root layout already reads cookies, so routes are dynamic), but must not enforce until verified in a real browser (Stage 6). |
+| 1B-004 | `/rules` is **publicly indexable**: it is static content with no participant data, so its metadata overrides the `(app)` layout `noindex`. All other `(app)`/`(auth)` pages remain `noindex`. |
+| 1B-005 | The exposed local-stack credentials in git history are an **owner verification gate**, not an assumed-safe fact. Recommendation (HANDOFF.md): rotate iff a hosted credential matches; do not rewrite history for proven-local-only keys. No rotation or rewrite was performed in 1B. |
+
+## 1D. Website implementation (2026-12-11, owner task)
+
+| ID | Decision |
+|---|---|
+| 1D-001 | The leaderboard is implemented against the existing `score_awards`/`participants` tables (read-only, server-side, participants-only): periods today / current ISO week / **all-time** (owner-requested in this task, superseding the §1A historical-boards exclusion for this view), overall + category scopes, top 100 plus the caller's own row, ties share rank with alias-ascending display order. Only alias, rank, points and credited focus minutes are exposed. No schema change. |
+| 1D-002 | Stats summaries (points, qualifying minutes/sessions, active days, 14-day activity) are computed from the participant's existing private history and labelled as such; signed-out and load-failed states are distinguished from genuine zeros. No new data collection. |
+| 1D-003 | Design direction "The Quiet Competition" is realised inside the confirmed five-theme token system (MINIMAL dark is the deep-charcoal/ivory/coral world); no sixth theme, no new dependencies, no GSAP. Motion is CSS transform/opacity with the existing reduced-motion coverage. |
+| 1D-004 | The leaderboard also shows each participant's total credited focus time (`42h 30m`). It is summed server-side from the same `score_awards.duration_minutes` rows as points, under the same period, category and eligibility filters, so it already reflects the 180-minute per-session cap; the daily cap limits points, not recorded time. Ranking stays points-first with existing shared ranks; time is the prominent secondary column. Client timer durations are never read for this. |
 
 ---
 

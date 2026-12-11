@@ -1,0 +1,24 @@
+# Netlify deployment configuration (Milestone 1A).
+# Manual Netlify steps still required: environment variables and the
+# Next.js runtime plugin. See HANDOFF.md "Manual Netlify configuration".
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Security headers. CSP is report-only until a nonce strategy for the
+# inline theme-init script (src/app/layout.tsx) is approved; report-only
+# cannot break the app. No reporting endpoint is configured yet, so
+# violations surface in the browser console only.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"

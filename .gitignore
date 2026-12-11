@@ -13,6 +13,10 @@ coverage/
 .env.*
 !.env.example
 
+# Local Supabase CLI state (contains generated local credentials — never commit)
+supabase/.temp/
+supabase/.branches/
+
 # Caches
 .vitest-cache/
 .turbo/

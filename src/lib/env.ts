@@ -21,6 +21,22 @@ export class ConfigurationError extends Error {
   }
 }
 
+const SUPABASE_CONFIG_NAMES = [
+  "NEXT_PUBLIC_SUPABASE_URL",
+  "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+  "SUPABASE_SECRET_KEY",
+] as const;
+
+/** Names of unset/blank Supabase config variables. Names only, never values. */
+export function missingSupabaseConfigNames(
+  env: Record<string, string | undefined> = process.env,
+): string[] {
+  return SUPABASE_CONFIG_NAMES.filter((name) => {
+    const value = env[name];
+    return value === undefined || value.trim() === "";
+  });
+}
+
 function readRequired(name: string): string {
   const value = process.env[name];
   if (value === undefined || value.trim() === "") {
@@ -46,7 +62,7 @@ export function tryGetSupabaseConfig(): SupabaseConfig | null {
 }
 
 export function isSupabaseConfigured(): boolean {
-  return tryGetSupabaseConfig() !== null;
+  return missingSupabaseConfigNames().length === 0;
 }
 
 export function getIdentitySecrets(): IdentitySecrets {
