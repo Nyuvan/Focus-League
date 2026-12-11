@@ -2,7 +2,7 @@
 
 Deployment: https://focus-league.netlify.app (Netlify — see `netlify.toml`).
 
-Anonymous focus league: server-timed focus sessions, transparent scoring, five themes. Product and engineering rules live in `docs/` and `AGENTS.md`; current state and next steps are in `HANDOFF.md` / `TASKS.md`.
+Anonymous focus league: server-timed focus sessions, transparent scoring, six themes. Product and engineering rules live in `docs/` and `AGENTS.md`; current state and next steps are in `HANDOFF.md` / `TASKS.md`.
 
 ## Develop
 

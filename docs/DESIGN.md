@@ -1,7 +1,7 @@
 # Focus League — Design System and Theme Specification
 
 **Status:** Task 01 deliverable. Pre-implementation.
-**Purpose:** Define the five visual worlds, the shared token contract, typography, layout, accessibility, motion, and component rules so every theme is a complete interface rather than a recolour.
+**Purpose:** Define the six visual worlds, the shared token contract, typography, layout, accessibility, motion, and component rules so every theme is a complete interface rather than a recolour.
 
 This document is normative for implementation. Components that bypass the token contract are defects, even if they look correct in one theme.
 
@@ -16,7 +16,7 @@ Focus League is a competition interface used in short, repeated sessions. The de
 3. **Make the result legible.** The participant sees exactly why a session scored what it did.
 4. **Make competition human-sized.** A leaderboard is a table of aliases, not a wall of surveillance or a casino.
 
-The five themes are five complete worlds for the same product. They may change the emotional temperature, typography, surfaces, borders, texture, and motion character. They must not change navigation, information hierarchy, permissions, scoring, labels, or interaction semantics.
+The six themes are six complete worlds for the same product. They may change the emotional temperature, typography, surfaces, borders, texture, and motion character. They must not change navigation, information hierarchy, permissions, scoring, labels, or interaction semantics.
 
 ### Design principles
 
@@ -31,7 +31,7 @@ The five themes are five complete worlds for the same product. They may change t
 
 ---
 
-## 2. The five themes
+## 2. The six themes
 
 | Theme | Default appearance | One-line world | Emotional target | Default? |
 |---|---|---|---|---|
@@ -40,6 +40,7 @@ The five themes are five complete worlds for the same product. They may change t
 | **SKETCHBOOK** | Light | A working notebook with ink and paper | Playful, human, unpretentious | No |
 | **FOREST** | Light | A calm field journal | Grounded, patient, natural | No |
 | **UKIYO** | Light | A woodblock-print study | Considered, artistic, still | No |
+| **AFTERSCHOOL.EXE** | Light | A nostalgic desktop after class: lavender windows, beveled controls, pixel type | Playful, nostalgic, crisp | No |
 
 Each visual world supports both light and dark appearance. NEXUS defaults to dark; the other themes default to light. The appearance preference is independent of the theme choice and applies consistently across the whole app. Each theme/mode pairing keeps that theme's type and accent character while using purpose-built, readable surface tokens.
 
@@ -194,7 +195,7 @@ Component tokens are aliases, not a second theme. They must resolve from semanti
 
 ### 3.6 Token completeness test
 
-A test parses the theme registry and asserts that every required semantic token is defined for all five themes, with a non-empty value. It also asserts:
+A test parses the theme registry and asserts that every required semantic token is defined for all six themes, with a non-empty value. It also asserts:
 
 - No component CSS contains a raw hex colour or `font-family` outside theme/token files.
 - No `transition: all`.
@@ -637,7 +638,7 @@ Every theme, every component, every state:
 
 ### 10.1 Flow
 
-1. `/appearance` offers one Light / Dark appearance control and lists the five themes as radio cards with live minis.
+1. `/appearance` offers one Light / Dark appearance control and lists the six themes as radio cards with live minis.
 2. **Preview** applies the theme to the app shell and a representative component set without persisting. A sticky bar says "Previewing NEXUS" with **Apply** and **Cancel**.
 3. **Apply** persists: cookie immediately; Participant record if authenticated. The sticky bar disappears; a polite live region says "NEXUS applied."
 4. Choosing Light or Dark applies that color appearance across all themes and persists it immediately.
@@ -669,7 +670,7 @@ Invalid values fall back to MINIMAL and are cleared. Do not keep a broken theme 
 
 - `src/styles/tokens.css` defines the contract and MINIMAL fallbacks on `:root`.
 - `src/styles/themes/<id>.css` defines `[data-theme="<id>"]` overrides.
-- `src/styles/themes.css` imports all five theme blocks and the shared mode variants once.
+- `src/styles/themes.css` imports all six theme blocks and the shared mode variants once.
 - Tailwind v4 maps semantic tokens with `@theme inline`:
 
 ```css
@@ -685,7 +686,7 @@ Invalid values fall back to MINIMAL and are cleared. Do not keep a broken theme 
 
 - Components use `bg-surface`, `text-ink`, `border-rule`, etc. No `bg-[#...]`, no `text-[#...]`, no arbitrary font families.
 - A stylelint rule or custom test rejects raw colours/fonts outside theme files.
-- All five theme blocks are bundled; do not lazy-load a theme on click (it causes a flash and a network dependency).
+- All six theme blocks are bundled; do not lazy-load a theme on click (it causes a flash and a network dependency).
 - `data-mode` sets `color-scheme`; every theme supplies both light and dark semantic palettes.
 
 ### 11.2 Fonts
@@ -728,7 +729,7 @@ Before a theme or component is considered done:
 - [ ] Reduced motion; forced colours; dark/light `color-scheme`.
 - [ ] Empty, loading, error, success, disabled, and capped states.
 - [ ] Theme switch with no FOUC; preview/apply/cancel/restore.
-- [ ] Visual regression snapshots for all five themes.
+- [ ] Visual regression snapshots for all six themes.
 - [ ] No banned patterns: eyebrow labels, identical icon-card grids, gradient text, glass decoration, one-sided bars, nested cards, emoji icons, fake metrics, progress rings as decoration.
 - [ ] Copy is in the product's voice; buttons name actions; errors name the problem and recovery.
 - [ ] The timer is still the clearest thing on the session screen.

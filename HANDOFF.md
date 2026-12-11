@@ -179,3 +179,12 @@ No hosted Supabase changes, no deploy, no migration edits. Scoring formula, reco
 - **Gates:** `typecheck`, 29 unit tests, production build; signed-out and unconfigured states smoke-tested on the production server.
 
 Still owner-gated (unchanged): hosted inventory/backup per §1B.2 → branch test → forward migration push → real hosted two-participant check. Production will keep showing the honest signed-out/unconfigured states until hosted env + data exist.
+
+---
+
+## AFTERSCHOOL.EXE sixth theme (2026-12-12)
+
+- **What:** sixth theme `afterschool` (AFTERSCHOOL.EXE) across registry, pre-paint script, picker, home shortcut, copy. Tokens in `src/styles/themes/afterschool.css`; dark values in `modes.css`; scoped bevel/title-bar/board rules at the end of `globals.css`. Fonts Silkscreen (display) + VT323 (timer/mono) via `next/font/google` — build fetches them; if a future build environment is offline, the build will fail loudly rather than silently substitute.
+- **DB:** new forward migration `20261212000000_afterschool_theme.sql` (constraint + both creation RPCs). Applied locally with `supabase migration up`; verified a real entry stores `theme_id='afterschool'` and the constraint accepts direct inserts (rolled back). **Hosted is untouched**: push it only after the §1B.2 inventory/backup packet. Until then, on the hosted site the theme can be previewed/applied locally, but "Enter the league" with it selected returns the existing honest entry error (INVALID_THEME server-side) — no silent fallback to another theme was added.
+- **Verified:** typecheck, 31 unit tests (incl. registry), production builds (nested + root), light/dark screenshots of Focus (idle + running), Leaderboard, Stats, Settings, Enter; 320px widths exact on all five pages; no console errors. Contrast by script: all text pairs ≥4.5:1 in both modes (ink 8.3:1 light / 14.5:1 dark on canvas).
+- **Skipped:** pixel mascot (optional in the brief) — scenery is CSS pixel grid + stepped bands only. Silkscreen stat numerals render small; acceptable pixel character, values remain text for assistive tech.

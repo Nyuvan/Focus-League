@@ -24,7 +24,7 @@ export const viewport: Viewport = {
 
 /* Pre-paint theme script (ARCHITECTURE §6.4): static allowlist, no user
    data, cannot throw. Runs before following content paints. */
-const THEME_INIT_SCRIPT = `(function(){var t="minimal",m=null;try{var c=document.cookie.match(/(?:^|; )${THEME_STORAGE_KEY}=([^;]*)/);t=c?decodeURIComponent(c[1]):null;if(!t){try{t=window.localStorage.getItem("${THEME_STORAGE_KEY}")}catch(e){}}var themes=["nexus","sketchbook","forest","ukiyo","minimal"];if(themes.indexOf(t)===-1)t="minimal";var d=document.cookie.match(/(?:^|; )${APPEARANCE_MODE_STORAGE_KEY}=([^;]*)/);m=d?decodeURIComponent(d[1]):null;if(!m){try{m=window.localStorage.getItem("${APPEARANCE_MODE_STORAGE_KEY}")}catch(e){}}if(m!=="light"&&m!=="dark")m=t==="nexus"?"dark":"light"}catch(e){t="minimal";m="light"}document.documentElement.dataset.theme=t;document.documentElement.dataset.mode=m})();`;
+const THEME_INIT_SCRIPT = `(function(){var t="minimal",m=null;try{var c=document.cookie.match(/(?:^|; )${THEME_STORAGE_KEY}=([^;]*)/);t=c?decodeURIComponent(c[1]):null;if(!t){try{t=window.localStorage.getItem("${THEME_STORAGE_KEY}")}catch(e){}}var themes=["nexus","sketchbook","forest","ukiyo","minimal","afterschool"];if(themes.indexOf(t)===-1)t="minimal";var d=document.cookie.match(/(?:^|; )${APPEARANCE_MODE_STORAGE_KEY}=([^;]*)/);m=d?decodeURIComponent(d[1]):null;if(!m){try{m=window.localStorage.getItem("${APPEARANCE_MODE_STORAGE_KEY}")}catch(e){}}if(m!=="light"&&m!=="dark")m=t==="nexus"?"dark":"light"}catch(e){t="minimal";m="light"}document.documentElement.dataset.theme=t;document.documentElement.dataset.mode=m})();`;
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const cookieStore = await cookies();

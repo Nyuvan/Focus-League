@@ -45,3 +45,13 @@
 - [x] Added `shortcut:` note on in-app award summing in the leaderboard repository (upgrade path: SQL group-by).
 - [x] Gates: typecheck, 29 unit tests, production build; re-checked the root mirror.
 - [ ] Blocked on unverified hosted state (HANDOFF §1B.2): hosted env/data, forward migration push, and a real hosted two-participant test. Until then the production board can only show the honest signed-out/unconfigured states.
+
+## AFTERSCHOOL.EXE sixth theme (2026-12-12)
+
+- [x] Registry: `afterschool` added to THEME_IDS/THEMES (name AFTERSCHOOL.EXE, light default), pre-paint allowlist in layout, picker copy (six themes) and home shortcut.
+- [x] Tokens: `src/styles/themes/afterschool.css` (lavender/periwinkle/cream/indigo, bevel primitives, Silkscreen + VT323 via next/font) plus dark mode block in modes.css; imported in themes.css. Existing five theme files untouched.
+- [x] Chrome (scoped in globals.css): beveled cards/buttons/chips, sunken inputs, dotted focus, timer title bar with heading inside, inset-well VT323 clock, segmented progress, championship board header + leader row, sharp chart bars, pixel-grid desktop background. No new animation; reduced-motion rules unchanged.
+- [x] Forward migration `20261212000000_afterschool_theme.sql` widens the theme allowlist (constraint + both creation RPCs). Applied locally; a fresh participant created under AFTERSCHOOL.EXE stores `theme_id='afterschool'`. Hosted push remains gated by §1B.2.
+- [x] Verified: preview/apply/persist, light + dark on /, /leaderboard, /stats, /settings, /enter; MINIMAL unchanged; 320px no overflow on all pages (h1 token narrowed for Silkscreen, `overflow-wrap:anywhere` scoped to this theme); no console errors; theme registry unit tests (31 total).
+- [x] Gates: typecheck, 31 unit tests, production build; root mirror rebuilt.
+- [ ] Hosted: apply `20261212000000` with the §1B.2 packet; until then the theme previews on the hosted site but entering the league with it selected fails server-side with the honest entry error.

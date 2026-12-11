@@ -80,7 +80,7 @@ export function ThemePicker() {
     <div>
       <fieldset className="mb-8">
         <legend className="field-label">Color appearance</legend>
-        <p className="text-small text-muted mt-1">Choose light or dark across all five themes.</p>
+        <p className="text-small text-muted mt-1">Choose light or dark across all six themes.</p>
         <div className="mt-3 inline-flex rounded-md border border-rule p-1" role="group" aria-label="Color appearance">
           {(["light", "dark"] as const).map((mode) => (
             <button

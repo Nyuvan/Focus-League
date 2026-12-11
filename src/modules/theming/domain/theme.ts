@@ -1,4 +1,4 @@
-export const THEME_IDS = ["nexus", "sketchbook", "forest", "ukiyo", "minimal"] as const;
+export const THEME_IDS = ["nexus", "sketchbook", "forest", "ukiyo", "minimal", "afterschool"] as const;
 
 export type ThemeId = (typeof THEME_IDS)[number];
 
@@ -46,6 +46,12 @@ export const THEMES: readonly ThemeSummary[] = [
     id: "minimal",
     name: "MINIMAL",
     description: "An editorial performance journal. Off-white paper, one signal red.",
+    defaultMode: "light",
+  },
+  {
+    id: "afterschool",
+    name: "AFTERSCHOOL.EXE",
+    description: "A nostalgic desktop after class. Lavender windows, beveled buttons, pixel type.",
     defaultMode: "light",
   },
 ] as const;

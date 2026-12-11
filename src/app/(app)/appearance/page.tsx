@@ -8,7 +8,7 @@ export default function AppearancePage() {
     <div>
       <h1 className="type-h1">Appearance</h1>
       <p className="text-muted reading mt-3">
-        Choose light or dark, then pick a visual style. Each of the five themes works in both appearances.
+        Choose light or dark, then pick a visual style. Each of the six themes works in both appearances.
         Theme previews apply across the app; use Apply to keep one on this device.
       </p>
 

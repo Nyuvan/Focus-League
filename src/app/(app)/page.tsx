@@ -11,7 +11,7 @@ const shortcuts = [
   { href: "/leaderboard", title: "Leaderboard", detail: "See how the league is shaping up" },
   { href: "/stats", title: "Your stats", detail: "Private progress, kept private" },
   { href: "/rules", title: "Scoring rules", detail: "Know what counts before you begin" },
-  { href: "/appearance", title: "Make it yours", detail: "Choose from five distinct themes" },
+  { href: "/appearance", title: "Make it yours", detail: "Choose from six distinct themes" },
 ];
 
 export default async function FocusPage() {

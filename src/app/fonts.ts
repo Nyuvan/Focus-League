@@ -8,7 +8,9 @@ import {
   Newsreader,
   Shantell_Sans,
   Shippori_Mincho,
+  Silkscreen,
   Tektur,
+  VT323,
 } from "next/font/google";
 
 /* Self-hosted via next/font (no runtime font requests). Variables are
@@ -84,6 +86,20 @@ export const shipporiMincho = Shippori_Mincho({
   display: "swap",
 });
 
+export const silkscreen = Silkscreen({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-silk",
+  display: "swap",
+});
+
+export const vt323 = VT323({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-vt323",
+  display: "swap",
+});
+
 export const fontVariables = [
   tektur.variable,
   hankenGrotesk.variable,
@@ -95,4 +111,6 @@ export const fontVariables = [
   ibmPlexMono.variable,
   ibmPlexSans.variable,
   shipporiMincho.variable,
+  silkscreen.variable,
+  vt323.variable,
 ].join(" ");
