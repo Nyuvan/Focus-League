@@ -55,3 +55,11 @@
 - [x] Verified: preview/apply/persist, light + dark on /, /leaderboard, /stats, /settings, /enter; MINIMAL unchanged; 320px no overflow on all pages (h1 token narrowed for Silkscreen, `overflow-wrap:anywhere` scoped to this theme); no console errors; theme registry unit tests (31 total).
 - [x] Gates: typecheck, 31 unit tests, production build; root mirror rebuilt.
 - [ ] Hosted: apply `20261212000000` with the §1B.2 packet; until then the theme previews on the hosted site but entering the league with it selected fails server-side with the honest entry error.
+
+## Performance pass (2026-12-12, measured)
+
+- [x] Fonts: every page preloaded **209 font files / 6.3MB** (all 12 families × weights × subsets, because all CSS variables sit on `<html>`). Set `preload: false` on the 9 non-default families in `fonts.ts`; pages now preload 0 and the browser fetches only the active theme's fonts on demand (5 files measured). Default-theme fonts also stopped preloading under Next 16 (load via CSS `swap`, verified rendered).
+- [x] Auth dedupe: `getCurrentParticipantState` wrapped in React `cache()` — layout (AppShell) and page previously resolved the participant twice per render (2 auth round-trips + 1 middleware refresh). Warm signed-in TTFB after: leaderboard 111ms → 61–73ms, stats 76ms → 55ms (local Supabase, indicative single runs).
+- [x] Timer: one-second tick isolated into `LiveTimer` child component — panel (note field, Today card) no longer re-renders every second. Clock/progress behaviour identical, verified live (ticks, end saves).
+- [x] Entry path inspected: rate-limit RPC → anonymous sign-in → create RPC are sequentially dependent; no safe parallelization. Leaderboard still sums awards app-side (existing documented `shortcut:`; SQL group-by is the upgrade, needs a migration — out of scope here). Middleware session refresh kept (security; `getUser` per request is the supabase-ssr pattern).
+- [x] Gates: lint/typecheck, 31 tests, production builds (nested + root). JS payload ~133KB transfer first load (10–11 chunk files), unchanged by this pass.

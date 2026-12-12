@@ -12,13 +12,40 @@ type LocalRecord = PrivateSessionLogEntry & { date: string };
 const LOCAL_ACTIVE_KEY = "focusleague.localActiveSession";
 const noteDraftKey = (id: string) => `focusleague.sessionNote.${id}`;
 
+/* The one-second tick lives here so the panel (note field, Today card)
+   does not re-render every second while a session runs. */
+function LiveTimer({ startedAt, serverOffset }: { startedAt: string; serverOffset: number }) {
+  const [elapsed, setElapsed] = useState(0);
+  useEffect(() => {
+    const tick = () => setElapsed(Math.max(0, Math.floor((Date.now() + serverOffset - new Date(startedAt).getTime()) / 1000)));
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, [startedAt, serverOffset]);
+  const qualifyingPct = Math.min(100, Math.round((elapsed / 1800) * 100));
+  return (
+    <>
+      <p className="focus-home-clock numeric mt-1 tabular-nums" aria-label={`Elapsed time ${formatElapsed(elapsed)}`}>
+        {formatElapsed(elapsed)}
+      </p>
+      <div className="mt-4 max-w-xl">
+        <div className="h-1.5 overflow-hidden rounded-full bg-surface-3" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={qualifyingPct} aria-label="Progress toward the 30-minute qualifying time">
+          <div className="h-full w-full origin-left rounded-full bg-accent focus-progress" style={{ transform: `scaleX(${qualifyingPct / 100})` }} />
+        </div>
+        <p className="text-small mt-2 tabular-nums text-muted">
+          {elapsed < 1800 ? `${formatElapsed(elapsed)} of 30:00 to qualify` : "Qualified — this session scores when you end it"}
+        </p>
+      </div>
+    </>
+  );
+}
+
 export function FocusSessionPanel({ active: initialActive, today: initialToday, alias }: Props) {
   const [active, setActive] = useState(initialActive);
   const [localActive, setLocalActive] = useState<LocalSession | null>(null);
   const [localRecords, setLocalRecords] = useState<LocalRecord[]>([]);
   const [today, setToday] = useState(initialToday);
   const [categoryId, setCategoryId] = useState<SessionCategoryId>("cp-dsa");
-  const [elapsed, setElapsed] = useState(0);
   const [result, setResult] = useState<SessionResult | null>(null);
   const [resultIsLocal, setResultIsLocal] = useState(alias === null);
   const [sessionNote, setSessionNote] = useState("");
@@ -66,16 +93,6 @@ export function FocusSessionPanel({ active: initialActive, today: initialToday, 
     try { setSessionNote(window.localStorage.getItem(noteDraftKey(visibleActive.id)) ?? currentNote); }
     catch { setSessionNote(currentNote); }
   }, [visibleActive?.id]);
-  useEffect(() => {
-    if (visibleActive === null) return;
-    const tick = () => {
-      const now = Date.now() + serverOffset;
-      setElapsed(Math.max(0, Math.floor((now - new Date(visibleActive.startedAt).getTime()) / 1000)));
-    };
-    tick();
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
-  }, [visibleActive?.id, visibleActive?.startedAt, serverOffset]);
 
   function startLocal() {
     const now = new Date().toISOString();
@@ -142,7 +159,6 @@ export function FocusSessionPanel({ active: initialActive, today: initialToday, 
         setMessage("Session discarded. It was not added to your history.");
       }
       setLocalActive(null);
-      setElapsed(0);
       setConfirmCancel(false);
       try { window.localStorage.removeItem(LOCAL_ACTIVE_KEY); window.localStorage.removeItem(noteDraftKey(localActive.id)); } catch { /* Storage may be unavailable. */ }
       return;
@@ -168,7 +184,6 @@ export function FocusSessionPanel({ active: initialActive, today: initialToday, 
         }));
       }
       setActive(null);
-      setElapsed(0);
       setConfirmCancel(false);
       if (kind === "cancel") {
         try { window.localStorage.removeItem(noteDraftKey(serverActive.id)); } catch { /* Storage may be unavailable. */ }
@@ -178,7 +193,6 @@ export function FocusSessionPanel({ active: initialActive, today: initialToday, 
   }
 
   const categoryLabel = SESSION_CATEGORIES.find((item) => item.id === (visibleActive?.categoryId ?? categoryId))?.label;
-  const qualifyingPct = Math.min(100, Math.round((elapsed / 1800) * 100));
 
   return (
     <div className="mx-auto max-w-6xl">
@@ -202,18 +216,12 @@ export function FocusSessionPanel({ active: initialActive, today: initialToday, 
             </span>
           </div>
           <p className="mt-5 text-small text-muted">{visibleActive ? "Focused for" : "Focus time"}</p>
-          <p className="focus-home-clock numeric mt-1 tabular-nums" aria-label={visibleActive ? `Elapsed time ${formatElapsed(elapsed)}` : "Elapsed time zero"}>
-            {formatElapsed(visibleActive ? elapsed : 0)}
-          </p>
-          {visibleActive && (
-            <div className="mt-4 max-w-xl">
-              <div className="h-1.5 overflow-hidden rounded-full bg-surface-3" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={qualifyingPct} aria-label="Progress toward the 30-minute qualifying time">
-                <div className="h-full w-full origin-left rounded-full bg-accent focus-progress" style={{ transform: `scaleX(${qualifyingPct / 100})` }} />
-              </div>
-              <p className="text-small mt-2 tabular-nums text-muted">
-                {elapsed < 1800 ? `${formatElapsed(elapsed)} of 30:00 to qualify` : "Qualified — this session scores when you end it"}
-              </p>
-            </div>
+          {visibleActive ? (
+            <LiveTimer startedAt={visibleActive.startedAt} serverOffset={serverOffset} />
+          ) : (
+            <p className="focus-home-clock numeric mt-1 tabular-nums" aria-label="Elapsed time zero">
+              {formatElapsed(0)}
+            </p>
           )}
 
           {visibleActive ? (

@@ -188,3 +188,9 @@ Still owner-gated (unchanged): hosted inventory/backup per §1B.2 → branch tes
 - **DB:** new forward migration `20261212000000_afterschool_theme.sql` (constraint + both creation RPCs). Applied locally with `supabase migration up`; verified a real entry stores `theme_id='afterschool'` and the constraint accepts direct inserts (rolled back). **Hosted is untouched**: push it only after the §1B.2 inventory/backup packet. Until then, on the hosted site the theme can be previewed/applied locally, but "Enter the league" with it selected returns the existing honest entry error (INVALID_THEME server-side) — no silent fallback to another theme was added.
 - **Verified:** typecheck, 31 unit tests (incl. registry), production builds (nested + root), light/dark screenshots of Focus (idle + running), Leaderboard, Stats, Settings, Enter; 320px widths exact on all five pages; no console errors. Contrast by script: all text pairs ≥4.5:1 in both modes (ink 8.3:1 light / 14.5:1 dark on canvas).
 - **Skipped:** pixel mascot (optional in the brief) — scenery is CSS pixel grid + stepped bands only. Silkscreen stat numerals render small; acceptable pixel character, values remain text for assistive tech.
+
+---
+
+## Performance pass (2026-12-12)
+
+Measured fixes only: (1) font preloads 209 files/6.3MB → 0 preload links, browser fetches only the active theme's fonts (5 files, ~11KB first load); (2) `getCurrentParticipantState` memoised with React `cache()` (layout+page no longer double-resolve auth per render); warm local TTFB leaderboard ~111→61–73ms, stats ~76→55ms; (3) timer tick isolated in `LiveTimer` so the panel stops re-rendering per second. Entry RPC chain and leaderboard aggregation unchanged (sequential by necessity / documented shortcut). Middleware `getUser` refresh retained.

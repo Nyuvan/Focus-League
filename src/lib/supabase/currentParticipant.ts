@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cache } from "react";
 import { isSupabaseConfigured, missingSupabaseConfigNames } from "../env";
 import { resolveParticipant, type Participant } from "@/modules/identity";
 import { createServerSupabaseClient } from "./server";
@@ -17,7 +18,9 @@ export type ParticipantState =
   | { status: "signed-out" }
   | { status: "unavailable" };
 
-export async function getCurrentParticipantState(): Promise<ParticipantState> {
+/* cache(): layout (AppShell) and the page both resolve the participant in
+   the same request; memoising halves the auth round-trips per render. */
+export const getCurrentParticipantState = cache(async (): Promise<ParticipantState> => {
   if (!isSupabaseConfigured()) {
     // Preview builds render signed-out by design. In production a missing
     // config is an operator error: log the variable names once per process
@@ -50,4 +53,4 @@ export async function getCurrentParticipantState(): Promise<ParticipantState> {
     console.error("[config] Failed to resolve current participant; league data is unavailable.");
     return { status: "unavailable" };
   }
-}
+});

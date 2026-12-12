@@ -21,6 +21,7 @@ export const tektur = Tektur({
   weight: ["500", "600"],
   variable: "--font-tektur",
   display: "swap",
+  preload: false,
 });
 
 export const hankenGrotesk = Hanken_Grotesk({
@@ -42,6 +43,7 @@ export const shantellSans = Shantell_Sans({
   weight: ["500", "600", "700"],
   variable: "--font-shantell",
   display: "swap",
+  preload: false,
 });
 
 export const karla = Karla({
@@ -49,6 +51,7 @@ export const karla = Karla({
   weight: ["400", "500"],
   variable: "--font-karla",
   display: "swap",
+  preload: false,
 });
 
 export const dmMono = DM_Mono({
@@ -56,6 +59,7 @@ export const dmMono = DM_Mono({
   weight: ["400", "500"],
   variable: "--font-dm-mono",
   display: "swap",
+  preload: false,
 });
 
 export const newsreader = Newsreader({
@@ -70,6 +74,7 @@ export const ibmPlexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
   variable: "--font-ibm-plex-mono",
   display: "swap",
+  preload: false,
 });
 
 export const ibmPlexSans = IBM_Plex_Sans({
@@ -77,6 +82,7 @@ export const ibmPlexSans = IBM_Plex_Sans({
   weight: ["400", "500", "600"],
   variable: "--font-ibm-plex-sans",
   display: "swap",
+  preload: false,
 });
 
 export const shipporiMincho = Shippori_Mincho({
@@ -84,6 +90,7 @@ export const shipporiMincho = Shippori_Mincho({
   weight: ["500", "600", "700"],
   variable: "--font-shippori",
   display: "swap",
+  preload: false,
 });
 
 export const silkscreen = Silkscreen({
@@ -91,6 +98,7 @@ export const silkscreen = Silkscreen({
   weight: ["400", "700"],
   variable: "--font-silk",
   display: "swap",
+  preload: false,
 });
 
 export const vt323 = VT323({
@@ -98,6 +106,7 @@ export const vt323 = VT323({
   weight: ["400"],
   variable: "--font-vt323",
   display: "swap",
+  preload: false,
 });
 
 export const fontVariables = [
